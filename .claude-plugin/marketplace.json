@@ -1,0 +1,31 @@
+{
+  "name": "zwood-tools",
+  "owner": {
+    "name": "Zac Wood",
+    "url": "https://github.com/zwood16"
+  },
+  "description": "Skills and MCP servers for industrial automation work (Studio 5000, Ignition) and general development.",
+  "plugins": [
+    {
+      "name": "ignition-docs",
+      "source": "./plugins/ignition-docs",
+      "description": "Search and read the official Ignition SCADA user manual (8.1, 8.3, 2027 beta).",
+      "category": "documentation",
+      "tags": ["ignition", "scada", "inductive-automation", "skill"]
+    },
+    {
+      "name": "python-style",
+      "source": "./plugins/python-style",
+      "description": "Python conventions: uv, ruff with Google-style docstrings, pytest, type hints.",
+      "category": "development",
+      "tags": ["python", "uv", "ruff", "skill"]
+    },
+    {
+      "name": "logix-help",
+      "source": "./plugins/logix-help",
+      "description": "MCP server for the Studio 5000 Logix Designer instruction help (logix-help-mcp).",
+      "category": "automation",
+      "tags": ["studio5000", "logix", "rockwell", "plc", "mcp"]
+    }
+  ]
+}

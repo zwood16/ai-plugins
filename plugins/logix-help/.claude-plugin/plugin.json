@@ -1,0 +1,29 @@
+{
+  "name": "logix-help",
+  "version": "1.0.1",
+  "description": "MCP server for the Studio 5000 Logix Designer instruction help (logix-help-mcp).",
+  "author": {
+    "name": "Zac Wood",
+    "url": "https://github.com/zwood16"
+  },
+  "repository": "https://github.com/zwood16/logix-help-mcp",
+  "license": "MIT",
+  "keywords": ["studio5000", "logix", "rockwell", "plc", "mcp"],
+  "userConfig": {
+    "help_root": {
+      "type": "string",
+      "title": "Studio 5000 folder (optional)",
+      "description": "Folder that holds the Studio 5000 help files. Leave empty for the default Windows install (C:\\Program Files (x86)\\Rockwell Software\\Studio 5000).",
+      "default": ""
+    }
+  },
+  "mcpServers": {
+    "logix-help": {
+      "command": "uvx",
+      "args": ["logix-help-mcp@1.0.1"],
+      "env": {
+        "S5K_HELP_ROOT": "${user_config.help_root}"
+      }
+    }
+  }
+}

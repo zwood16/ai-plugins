@@ -1,0 +1,11 @@
+{
+  "name": "python-style",
+  "version": "0.1.0",
+  "description": "Python conventions: uv, ruff with Google-style docstrings, pytest, type hints.",
+  "author": {
+    "name": "Zac Wood",
+    "url": "https://github.com/zwood16"
+  },
+  "license": "MIT",
+  "keywords": ["python", "uv", "ruff", "pytest", "docstrings"]
+}

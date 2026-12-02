@@ -1,0 +1,11 @@
+{
+  "name": "ignition-docs",
+  "version": "0.1.0",
+  "description": "Search and read the official Ignition SCADA user manual (8.1, 8.3, 2027 beta).",
+  "author": {
+    "name": "Zac Wood",
+    "url": "https://github.com/zwood16"
+  },
+  "license": "MIT",
+  "keywords": ["ignition", "scada", "inductive-automation", "jython", "perspective"]
+}
