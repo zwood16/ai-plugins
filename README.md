@@ -1,68 +1,136 @@
-# zwood-tools
+# AI Tools
 
-A [Claude Code plugin marketplace](https://code.claude.com/docs/en/plugins/host-marketplace) with skills and MCP servers for industrial automation work (Studio 5000, Ignition) and general development. Install only the plugins you want.
+A Controls Engineer's Claude Code toolkit.
 
-| Plugin | Type | What it does |
-|---|---|---|
-| `ignition-docs` | Skill | Search and read the official Ignition SCADA user manual (8.1, 8.3, 2027 beta). Needs Python 3.11+. |
-| `python-style` | Skill | Python conventions: uv, ruff with Google-style docstrings, pytest, type hints. |
-| `logix-help` | MCP server | [logix-help-mcp](https://github.com/zwood16/logix-help-mcp): Studio 5000 Logix Designer instruction help. Needs [uv](https://docs.astral.sh/uv/). |
+This is a collection of my personal tools. This mainly includes skills and mcp servers for interacting with Rockwell's Logix PLC and their Logix Designer software as this is a big part of my day job.
 
-## Install
+The tools are collected in a [Claude Code plugin marketplace](https://code.claude.com/docs/en/plugins/host-marketplace) named `zwood16-tools`, so you can add the marketplace once and install whatever you want. The individual projects are also listed below if you need to install them into a different harness or environment.
 
-Add the marketplace once, then install the plugins you want:
+## Plugins
+
+### Industrial Automation Oriented
+
+| Plugin | Type | What it does | Source |
+|---|---|---|---|
+| `l5x-tools` | MCP server and viewer | Reads, edits, and creates Studio 5000 projects and components exported as `.L5X` files. It can also draw ladder and structured text routines in the chat window. | [l5x-tools-plugin](https://github.com/zwood16/l5x-tools-plugin) |
+| `logix-tag` | MCP server | Reads live tag values from a running Logix PLC over EtherNet/IP. Writes are off by default. | [logix-tag-mcp](https://github.com/zwood16/logix-tag-mcp) |
+| `logix-help` | MCP server | Searches the Studio 5000 Logix Designer instruction help. | [logix-help-mcp](https://github.com/zwood16/logix-help-mcp) |
+| `ignition-docs` | Skill | Searches and reads the Ignition user manual. Supports all versions currently accessible on their website. | [plugins/ignition-docs](plugins/ignition-docs) |
+
+### Miscellaneous
+
+| Plugin | Type | What it does | Source |
+|---|---|---|---|
+| `python-style` | Skill | My personal Python conventions: uv, ruff with Google-style docstrings, pytest and type hints. | This repository |
+
+### Optional Windows Tools
+
+These tools are not Claude Code plugins and cannot be installed from this marketplace, but they are useful in tandem with the plugins, especially if you are using `l5x-tools`. These are Windows-only tools and meant to run alongside Studio 5000 Logix Designer.
+
+| Tool | What it does |
+|---|---|
+| [ACD Auto Export](https://github.com/zwood16/acd-auto-export) | Automatically exports `.ACD` projects to `.L5X` with the Logix Designer SDK anytime the `.ACD` file is changed. Useful alongside `l5x-tools` which needs the L5X file format. |
+| [Logix Clipboard](https://github.com/zwood16/logix-clipboard) | A background listener that lets you paste plain rung text into Studio 5000. Use it to paste rungs from the `l5x-tools` ladder viewer in a chat window. |
+
+> [!NOTE]
+> These projects are not affiliated with Rockwell Automation or Inductive Automation in any way.
+
+## Requirements
+- [uv](https://docs.astral.sh/uv/getting-started/installation/) 
+   - All of the Python in this marketplace runs through uv, so you do not need to install Python yourself. The MCP servers run with `uvx` and a pinned version so they can easily be updated with the plugin system. The `ignition-docs` script runs with `uv run`. uv downloads a suitable Python version if you don't have one.
+   - Install uv before using the plugins or use the linked repos above individually.
+
+## Installation
+
+Add the marketplace once, then install the plugins you want.
+
+**In Claude Code (CLI, Desktop, IDE extensions):**
 
 ```
-/plugin marketplace add zwood16/claude-plugins
-/plugin install ignition-docs@zwood-tools
+/plugin marketplace add zwood16/ai-plugins
+/plugin install l5x-tools@zwood16-tools
 ```
 
-From a shell:
+**Or from a shell:**
 
 ```bash
-claude plugin marketplace add zwood16/claude-plugins
-claude plugin install ignition-docs@zwood-tools
+claude plugin marketplace add zwood16/ai-plugins
+claude plugin install l5x-tools@zwood16-tools
 ```
-
-This works in the Claude Code CLI, the VS Code extension (`/plugins`) and the Claude Desktop Code tab (**+** > **Add plugins**). Plugin skills are namespaced, e.g. `ignition-docs:ignition-docs`.
 
 ## Update
 
-Auto-update is off by default for third-party marketplaces. Either turn it on in `/plugin` > **Marketplaces**, or update by hand:
+Auto-update is off by default for third-party marketplaces. Turn it on in `/plugin` > **Marketplaces**, or update by hand:
 
 ```
-/plugin marketplace update zwood-tools
+/plugin marketplace update zwood16-tools
 ```
 
-## Without the plugin system
+## Plugin Notes
 
-Each skill is a plain [Agent Skill](https://code.claude.com/docs/en/skills) folder. To use one without plugins, copy `plugins/<plugin>/skills/<skill>/` into `~/.claude/skills/` (all projects) or `.claude/skills/` (one project). You'll need to copy it again to update.
+### l5x-tools
 
-## Plugin notes
+`l5x-tools` contains the [l5x-mcp](https://github.com/zwood16/l5x-mcp) server which uses [py_l5x](https://github.com/zwood16/py_l5x) to parse `.L5X` files exported by Studio 5000 Logix Designer. This helps your coding agent navigate your project, read logic, tags, and then edit either the entire project or export individual components.
+
+Start `claude` in the folder that holds your `.L5X` exports. The server cannot read `.ACD` files directly, so export them to `.L5X` from Studio 5000 first, or use [ACD Auto Export](#optional-windows-tools). See the [l5x-tools-plugin README](https://github.com/zwood16/l5x-tools-plugin) for the configuration options.
+
+`l5x-tools` can render ladder logic in the Claude Code window if prompted. Use the optional [Logix Clipboard](#optional-windows-tools) script to allow directly pasting into the Logix Designer ladder editor.
+
+Otherwise to paste ladder logic into Studio 5000 Logix Designer:
+1. Copy a rung from Claude Code. This will give you a plain text version of Rockwell's neutral text format
+2. In Studio 5000's ladder editor, double click a rung number. A small text editor will appear at the top of the ladder editor.
+3. Use the dropdown to select `neutral text` - this is the format used by the L5X files.
+4. Now paste the rung. You should see your rung update.
+
+### logix-tag
+
+> [!NOTE]
+> This project is still early in development
+
+The server needs network access to the controller on EtherNet/IP port TCP 44818. Claude asks you for the controller address when it does not know it.
+
+The plugin has three settings, which you set when you install it or later with `claude plugin configure logix-tag@zwood16-tools`:
+
+| Setting | Default | Meaning |
+|---|---|---|
+| Allowed controller hosts | Any host | Comma-separated hosts the server may connect to. |
+| Enable tag writes | Off | Registers the `write_tag` tool. Writes change values in a running machine. **Use with extreme caution** when working with live machinery. Machinery can be dangerous and AI can make mistakes. |
+| Write allowlist | None | Comma-separated glob patterns. When set, only matching tags can be written. |
+
+Read [Writing tags](https://github.com/zwood16/logix-tag-mcp#writing-tags) before you turn on writes.
 
 ### logix-help
 
-Build the help index once before first use (see the [logix-help-mcp README](https://github.com/zwood16/logix-help-mcp#quick-start)):
+Build the help index once before first use. See the [logix-help-mcp README](https://github.com/zwood16/logix-help-mcp#quick-start).
 
 ```bash
 uvx logix-help-mcp --build --all
 ```
 
-If Studio 5000 is not in the default Windows location, set **Studio 5000 folder** when you install the plugin (or later with `claude plugin configure logix-help@zwood-tools`).
+If Studio 5000 is not in the default Windows location, set **Studio 5000 folder** when you install the plugin, or later with `claude plugin configure logix-help@zwood16-tools`.
 
-## Adding a plugin (maintainers)
 
-1. Create `plugins/<name>/` with `.claude-plugin/plugin.json` (`name`, `version`, `description`).
+## Without the Plugin System
+
+Each skill is a plain [Agent Skill](https://code.claude.com/docs/en/skills) folder. To use one without plugins, copy `plugins/<plugin>/skills/<skill>/` into `~/.claude/skills/` for all projects, or `.claude/skills/` for one project. Copy it again to update.
+
+Each MCP server README shows how to register the server with `claude mcp add` or another MCP client.
+
+## Adding a Plugin
+
+These steps are for maintainers.
+
+1. Create `plugins/<name>/` with `.claude-plugin/plugin.json`. Set `name`, `version` and `description`.
 2. Add components in the standard layout:
-   - Skills: `skills/<skill-name>/SKILL.md` (plus any `scripts/`). Refer to bundled files relative to the skill's base directory, not `~/.claude/skills/...`.
-   - MCP servers: `mcpServers` in `plugin.json` (or `.mcp.json`). Prefer a pinned PyPI release (`uvx package@1.2.3`).
-   - Commands, agents, hooks: `commands/`, `agents/`, `hooks/hooks.json`.
-3. Add an entry to `.claude-plugin/marketplace.json` with `"source": "./plugins/<name>"`. A plugin in its own repo can be listed with `"source": {"source": "github", "repo": "owner/repo"}` instead.
+   - Skills go in `skills/<skill-name>/SKILL.md`, plus any `scripts/`. Refer to bundled files relative to the skill's base directory, not `~/.claude/skills/...`.
+   - MCP servers go in `mcpServers` in `plugin.json`, or in `.mcp.json`. Prefer a pinned PyPI release, such as `uvx package@1.2.3`.
+   - Commands, agents and hooks go in `commands/`, `agents/` and `hooks/hooks.json`.
+3. Add an entry to `.claude-plugin/marketplace.json` with `"source": "./plugins/<name>"`. A plugin in its own repository uses `"source": {"source": "github", "repo": "owner/repo"}` instead, as `l5x-tools` does.
 4. Bump `version` in `plugin.json` on every release. Users only get updates when it changes.
 5. Validate and test locally:
 
    ```bash
    claude plugin validate .
    claude plugin marketplace add ./
-   claude plugin install <name>@zwood-tools
+   claude plugin install <name>@zwood16-tools
    ```

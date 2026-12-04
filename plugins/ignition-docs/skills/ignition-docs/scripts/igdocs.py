@@ -1,4 +1,8 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
+# /// script
+# requires-python = ">=3.11"
+# dependencies = []
+# ///
 """Search and read the Inductive Automation Ignition user manual from the CLI.
 
 The tool downloads the manual's ``llms.txt`` (page index) and ``llms-full.txt``

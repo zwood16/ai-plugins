@@ -1,0 +1,10 @@
+line-length = 88
+
+[lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "D"]
+
+[lint.pydocstyle]
+convention = "google"
+
+[lint.per-file-ignores]
+"tests/**" = ["D"]

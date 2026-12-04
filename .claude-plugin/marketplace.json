@@ -1,5 +1,5 @@
 {
-  "name": "zwood-tools",
+  "name": "zwood16-tools",
   "owner": {
     "name": "Zac Wood",
     "url": "https://github.com/zwood16"
@@ -7,25 +7,72 @@
   "description": "Skills and MCP servers for industrial automation work (Studio 5000, Ignition) and general development.",
   "plugins": [
     {
+      "name": "l5x-tools",
+      "source": {
+        "source": "github",
+        "repo": "zwood16/l5x-tools-plugin"
+      },
+      "description": "Studio 5000 L5X tools: the L5X MCP server plus a ladder and structured text viewer.",
+      "category": "automation",
+      "tags": [
+        "studio5000",
+        "l5x",
+        "logix",
+        "rockwell",
+        "plc",
+        "mcp"
+      ]
+    },
+    {
       "name": "ignition-docs",
       "source": "./plugins/ignition-docs",
       "description": "Search and read the official Ignition SCADA user manual (8.1, 8.3, 2027 beta).",
       "category": "documentation",
-      "tags": ["ignition", "scada", "inductive-automation", "skill"]
+      "tags": [
+        "ignition",
+        "scada",
+        "inductive-automation",
+        "skill"
+      ]
     },
     {
       "name": "python-style",
       "source": "./plugins/python-style",
       "description": "Python conventions: uv, ruff with Google-style docstrings, pytest, type hints.",
       "category": "development",
-      "tags": ["python", "uv", "ruff", "skill"]
+      "tags": [
+        "python",
+        "uv",
+        "ruff",
+        "skill"
+      ]
     },
     {
       "name": "logix-help",
       "source": "./plugins/logix-help",
       "description": "MCP server for the Studio 5000 Logix Designer instruction help (logix-help-mcp).",
       "category": "automation",
-      "tags": ["studio5000", "logix", "rockwell", "plc", "mcp"]
+      "tags": [
+        "studio5000",
+        "logix",
+        "rockwell",
+        "plc",
+        "mcp"
+      ]
+    },
+    {
+      "name": "logix-tag",
+      "source": "./plugins/logix-tag",
+      "description": "MCP server that reads live tag values from a running Logix PLC over EtherNet/IP (logix-tag-mcp).",
+      "category": "automation",
+      "tags": [
+        "studio5000",
+        "logix",
+        "rockwell",
+        "plc",
+        "ethernet-ip",
+        "mcp"
+      ]
     }
   ]
 }

@@ -9,19 +9,19 @@ Inductive Automation publishes the whole manual in LLM-friendly form (llmstxt.or
 version, the full text as a single Markdown file, and each page's source Markdown at `<page-url>.md`.
 `scripts/igdocs.py` caches the index and full text locally and searches them. Pages are fetched live.
 
-`scripts/igdocs.py` is relative to this skill's base directory. It needs only Python 3.11+ (standard library).
+`scripts/igdocs.py` is relative to this skill's base directory. Run it with `uv run` if available. Fallback to `python3` but notifiy the user that uv is the prefered method of using this SKILL. uv reads the script's inline metadata and supplies Python 3.11 or later. The script uses only the standard library.
 
 ```bash
 IG=<skill base directory>/scripts/igdocs.py
-python3 $IG search toDataset                      # ranked search (BM25 over full text, title-boosted)
-python3 $IG grep 'getColumnAsList' -n 5           # regex over the full text, grouped by page
-python3 $IG get system.dataset.toDataset          # read a page (path, URL or exact title)
-python3 $IG get <path> --toc                      # headings only, for long pages
-python3 $IG get <path> --section Parameters       # one section
-python3 $IG ls appendix/scripting-functions/system-dataset   # browse a section
-python3 $IG ls                                    # top-level sections + page counts
-python3 $IG -v 8.1 search "tag history"           # other version (default 8.3, or $IGDOCS_VERSION)
-python3 $IG versions | update [--all]             # cache status / force refresh
+uv run $IG search toDataset                      # ranked search (BM25 over full text, title-boosted)
+uv run $IG grep 'getColumnAsList' -n 5           # regex over the full text, grouped by page
+uv run $IG get system.dataset.toDataset          # read a page (path, URL or exact title)
+uv run $IG get <path> --toc                      # headings only, for long pages
+uv run $IG get <path> --section Parameters       # one section
+uv run $IG ls appendix/scripting-functions/system-dataset   # browse a section
+uv run $IG ls                                    # top-level sections + page counts
+uv run $IG -v 8.1 search "tag history"           # other version (default 8.3, or $IGDOCS_VERSION)
+uv run $IG versions | update [--all]             # cache status / force refresh
 ```
 
 ## Workflow

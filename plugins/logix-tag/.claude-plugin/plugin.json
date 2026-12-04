@@ -1,0 +1,43 @@
+{
+  "name": "logix-tag",
+  "version": "0.1.0",
+  "description": "MCP server that reads live tag values from a running Logix PLC over EtherNet/IP (logix-tag-mcp).",
+  "author": {
+    "name": "Zac Wood",
+    "url": "https://github.com/zwood16"
+  },
+  "repository": "https://github.com/zwood16/logix-tag-mcp",
+  "license": "MIT",
+  "keywords": ["studio5000", "logix", "rockwell", "plc", "ethernet-ip", "mcp"],
+  "userConfig": {
+    "allowed_hosts": {
+      "type": "string",
+      "title": "Allowed controller hosts (optional)",
+      "description": "Comma-separated hosts the server may connect to, for example 192.168.1.10. Other hosts are refused. Leave empty to allow any host.",
+      "default": ""
+    },
+    "enable_writes": {
+      "type": "boolean",
+      "title": "Enable tag writes",
+      "description": "Register the write_tag tool. Writes change values in a running machine. Leave off unless you mean to write, and set a write allowlist.",
+      "default": false
+    },
+    "write_allowlist": {
+      "type": "string",
+      "title": "Write allowlist (optional)",
+      "description": "Comma-separated glob patterns, for example Program:MainProgram.Setpoint*. When set, only matching tags can be written.",
+      "default": ""
+    }
+  },
+  "mcpServers": {
+    "logix-tags": {
+      "command": "uvx",
+      "args": ["logix-tag-mcp@0.1.0"],
+      "env": {
+        "LOGIX_TAG_MCP_ALLOWED_HOSTS": "${user_config.allowed_hosts}",
+        "LOGIX_TAG_MCP_ENABLE_WRITES": "${user_config.enable_writes}",
+        "LOGIX_TAG_MCP_WRITE_ALLOWLIST": "${user_config.write_allowlist}"
+      }
+    }
+  }
+}
