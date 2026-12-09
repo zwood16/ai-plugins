@@ -9,8 +9,8 @@
     {
       "name": "l5x-tools",
       "source": {
-        "source": "github",
-        "repo": "zwood16/l5x-tools-plugin"
+        "source": "url",
+        "url": "https://github.com/zwood16/l5x-tools-plugin.git"
       },
       "description": "Studio 5000 L5X tools: the L5X MCP server plus a ladder and structured text viewer.",
       "category": "automation",
@@ -72,6 +72,20 @@
         "plc",
         "ethernet-ip",
         "mcp"
+      ]
+    },
+    {
+      "name": "studio5000-sdk",
+      "source": "./plugins/studio5000-sdk",
+      "description": "Script Studio 5000 Logix Designer with the Logix Designer SDK (Python): open, convert, import/export, tag values, build, source protection.",
+      "category": "automation",
+      "tags": [
+        "studio5000",
+        "logix",
+        "rockwell",
+        "plc",
+        "sdk",
+        "skill"
       ]
     }
   ]

@@ -1,0 +1,11 @@
+{
+  "name": "studio5000-sdk",
+  "version": "0.1.0",
+  "description": "Run Rockwell Studio 5000 Logix Designer SDK (Python) scripts: open/convert projects, read/write tags, L5X import/export, build, and content protection.",
+  "author": {
+    "name": "Zac Wood",
+    "url": "https://github.com/zwood16"
+  },
+  "license": "MIT",
+  "keywords": ["rockwell", "studio5000", "logix-designer", "sdk", "plc", "l5x", "acd"]
+}
