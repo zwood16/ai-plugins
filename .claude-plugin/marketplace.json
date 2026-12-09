@@ -75,8 +75,8 @@
       ]
     },
     {
-      "name": "studio5000-sdk",
-      "source": "./plugins/studio5000-sdk",
+      "name": "logix-designer-sdk",
+      "source": "./plugins/logix-designer-sdk",
       "description": "Script Studio 5000 Logix Designer with the Logix Designer SDK (Python): open, convert, import/export, tag values, build, source protection.",
       "category": "automation",
       "tags": [

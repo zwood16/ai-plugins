@@ -15,7 +15,7 @@ The tools are collected in a [Claude Code plugin marketplace](https://code.claud
 | `l5x-tools` | MCP server and viewer | Reads, edits, and creates Studio 5000 projects and components exported as `.L5X` files. It can also draw ladder and structured text routines in the chat window. | [l5x-tools-plugin](https://github.com/zwood16/l5x-tools-plugin) |
 | `logix-tag` | MCP server | Reads live tag values from a running Logix PLC over EtherNet/IP. Writes are off by default. | [logix-tag-mcp](https://github.com/zwood16/logix-tag-mcp) |
 | `logix-help` | MCP server | Searches the Studio 5000 Logix Designer instruction help. | [logix-help-mcp](https://github.com/zwood16/logix-help-mcp) |
-| `studio5000-sdk` | Skill | Runs Logix Designer SDK scripts: open, create and convert ACD/L5X/L5K projects, read and write tag values, partial import/export, build, and source protection. Windows only. | [plugins/studio5000-sdk](plugins/studio5000-sdk) |
+| `logix-designer-sdk` | Skill | Runs Logix Designer SDK scripts: open, create and convert ACD/L5X/L5K projects, read and write tag values, partial import/export, build, and source protection. Windows only. | [plugins/logix-designer-sdk](plugins/logix-designer-sdk) |
 | `ignition-docs` | Skill | Searches and reads the Ignition user manual. Supports all versions currently accessible on their website. | [plugins/ignition-docs](plugins/ignition-docs) |
 
 ### Miscellaneous
@@ -111,7 +111,7 @@ uvx logix-help-mcp --build --all
 If Studio 5000 is not in the default Windows location, set **Studio 5000 folder** when you install the plugin, or later with `claude plugin configure logix-help@zwood16-tools`.
 
 
-### studio5000-sdk
+### logix-designer-sdk
 
 The Logix Designer SDK only runs on Windows, alongside an installed Studio 5000 Logix Designer. By default the skill expects Claude Code to run on that same Windows machine. It needs:
 

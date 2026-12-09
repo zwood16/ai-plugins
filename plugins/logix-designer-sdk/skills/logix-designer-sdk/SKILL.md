@@ -1,5 +1,5 @@
 ---
-name: studio5000-sdk
+name: logix-designer-sdk
 description: Run Rockwell Studio 5000 Logix Designer SDK (Python, logix_designer_sdk) operations on the local Windows machine (or a Windows host over SSH) — open/create/convert ACD, L5X, L5K projects, read/write tag values, partial import/export of L5X (tags, UDTs, AOIs, programs, routines, rungs), save-as/convert formats, build, protect/lock/unprotect routines and AOIs (source protection), and (only with explicit approval) go online/download/upload to controllers. Use when testing PLC project changes, scripting Logix Designer, or validating L5X content against the real Logix Designer engine.
 ---
 

@@ -1,5 +1,5 @@
 {
-  "name": "studio5000-sdk",
+  "name": "logix-designer-sdk",
   "version": "0.1.0",
   "description": "Run Rockwell Studio 5000 Logix Designer SDK (Python) scripts: open/convert projects, read/write tags, L5X import/export, build, and content protection.",
   "author": {
